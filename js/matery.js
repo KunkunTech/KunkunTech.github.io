@@ -1,172 +1,165 @@
-$(function () {
-    /**
-     * 添加文章卡片hover效果.
-     */
-    let articleCardHover = function () {
-        let animateClass = 'animated pulse';
-        $('article .article').hover(function () {
-            $(this).addClass(animateClass);
-        }, function () {
-            $(this).removeClass(animateClass);
-        });
-    };
-    articleCardHover();
+(() => {
+    'use strict';
 
-    /*菜单切换*/
-    $('.sidenav').sidenav();
-
-    /* 修复文章卡片 div 的宽度. */
-    let fixPostCardWidth = function (srcId, targetId) {
-        let srcDiv = $('#' + srcId);
-        if (srcDiv.length === 0) {
-            return;
-        }
-
-        let w = srcDiv.width();
-        if (w >= 450) {
-            w = w + 21;
-        } else if (w >= 350 && w < 450) {
-            w = w + 18;
-        } else if (w >= 300 && w < 350) {
-            w = w + 16;
-        } else {
-            w = w + 14;
-        }
-        $('#' + targetId).width(w);
-    };
-
-    /**
-     * 修复footer部分的位置，使得在内容比较少时，footer也会在底部.
-     */
-    let fixFooterPosition = function () {
-        $('.content').css('min-height', window.innerHeight - 165);
-    };
-
-    /**
-     * 修复样式.
-     */
-    let fixStyles = function () {
-        fixPostCardWidth('navContainer');
-        fixPostCardWidth('artDetail', 'prenext-posts');
-        fixFooterPosition();
-    };
-    fixStyles();
-
-    /*调整屏幕宽度时重新设置文章列的宽度，修复小间距问题*/
-    $(window).resize(function () {
-        fixStyles();
-    });
-
-    /*初始化瀑布流布局*/
-    $('#articles').masonry({
-        itemSelector: '.article'
-    });
-
-    AOS.init({
-        easing: 'ease-in-out-sine',
-        duration: 700,
-        delay: 100
-    });
-
-    /*文章内容详情的一些初始化特性*/
-    let articleInit = function () {
-        $('#articleContent a').attr('target', '_blank');
-
-        $('#articleContent img').each(function () {
-            let imgPath = $(this).attr('src');
-            $(this).wrap('<div class="img-item" data-src="' + imgPath + '" data-sub-html=".caption"></div>');
-            // 图片添加阴影
-            $(this).addClass("img-shadow img-margin");
-            // 图片添加字幕
-            let alt = $(this).attr('alt');
-            let title = $(this).attr('title');
-            let captionText = "";
-            // 如果alt为空，title来替
-            if (alt === undefined || alt === "") {
-                if (title !== undefined && title !== "") {
-                    captionText = title;
-                }
-            } else {
-                captionText = alt;
-            }
-            // 字幕不空，添加之
-            if (captionText !== "") {
-                let captionDiv = document.createElement('div');
-                captionDiv.className = 'caption';
-                let captionEle = document.createElement('b');
-                captionEle.className = 'center-caption';
-                captionEle.innerText = captionText;
-                captionDiv.appendChild(captionEle);
-                this.insertAdjacentElement('afterend', captionDiv)
-            }
-        });
-        $('#articleContent, #myGallery').lightGallery({
-            selector: '.img-item',
-            // 启用字幕
-            subHtmlSelectorRelative: true
-        });
-
-        // progress bar init
-        const progressElement = window.document.querySelector('.progress-bar');
-        if (progressElement) {
-            new ScrollProgress((x, y) => {
-                progressElement.style.width = y * 100 + '%';
-            });
-        }
-    };
-    articleInit();
-
-    $('.modal').modal();
-
-    /*回到顶部*/
-    $('#backTop').click(function () {
-        $('body,html').animate({scrollTop: 0}, 400);
-        return false;
-    });
-
-    /*监听滚动条位置*/
-    let $nav = $('#headNav');
-    let $backTop = $('.top-scroll');
-    // 当页面处于文章中部的时候刷新页面，因为此时无滚动，所以需要判断位置,给导航加上绿色。
-    showOrHideNavBg($(window).scrollTop());
-    $(window).scroll(function () {
-        /* 回到顶部按钮根据滚动条的位置的显示和隐藏.*/
-        let scroll = $(window).scrollTop();
-        showOrHideNavBg(scroll);
-    });
-
-    function showOrHideNavBg(position) {
-        let showPosition = 100;
-        if (position < showPosition) {
-            $nav.addClass('nav-transparent');
-            $backTop.slideUp(300);
-        } else {
-            $nav.removeClass('nav-transparent');
-            $backTop.slideDown(300);
-        }
+    for (const photo of document.querySelectorAll('.cover-photo')) {
+        if (photo.complete && !photo.naturalWidth) photo.classList.add('unavailable');
+        photo.addEventListener('error', () => photo.classList.add('unavailable'));
+        photo.addEventListener('load', () => photo.classList.remove('unavailable'));
     }
 
-    	
-	$(".nav-menu>li").hover(function(){
-		$(this).children('ul').stop(true,true).show();
-		 $(this).addClass('nav-show').siblings('li').removeClass('nav-show');
-		
-	},function(){
-		$(this).children('ul').stop(true,true).hide();
-		$('.nav-item.nav-show').removeClass('nav-show');
-	})
-	
-    $('.m-nav-item>a').on('click',function(){
-            if ($(this).next('ul').css('display') == "none") {
-                $('.m-nav-item').children('ul').slideUp(300);
-                $(this).next('ul').slideDown(100);
-                $(this).parent('li').addClass('m-nav-show').siblings('li').removeClass('m-nav-show');
-            }else{
-                $(this).next('ul').slideUp(100);
-                $('.m-nav-item.m-nav-show').removeClass('m-nav-show');
-            }
+    const darkMode = document.querySelector('.icon-V');
+    const setDarkMode = enabled => {
+        document.body.classList.toggle('DarkMode', enabled);
+        darkMode.setAttribute('aria-pressed', String(enabled));
+        darkMode.title = enabled ? '切换到浅色' : '切换到深色';
+    };
+    setDarkMode(document.body.classList.contains('DarkMode'));
+    window.switchNightMode = () => {
+        const enabled = !document.body.classList.contains('DarkMode');
+        setDarkMode(enabled);
+        try { localStorage.setItem('isDark', enabled ? '1' : '0'); } catch {}
+    };
+    darkMode.addEventListener('click', window.switchNightMode);
+    window.addEventListener('storage', event => {
+        if (event.key === 'isDark' && event.newValue !== null) setDarkMode(event.newValue === '1');
     });
 
-    // 初始化加载 tooltipped.
-    $('.tooltipped').tooltip();
-});
+    const drawer = document.getElementById('mobile-nav');
+    const trigger = document.querySelector('.sidenav-trigger');
+    const desktop = window.matchMedia('(min-width: 1001px)');
+    trigger.addEventListener('click', () => drawer.showModal());
+    desktop.addEventListener('change', () => drawer.close());
+    drawer.addEventListener('click', event => {
+        if (event.target.closest('a')) drawer.close();
+    });
+    document.addEventListener('click', event => {
+        const target = event.target;
+        if (target instanceof HTMLDialogElement) {
+            const box = target.getBoundingClientRect();
+            if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) target.close();
+        }
+        for (const menu of document.querySelectorAll('.desktop-nav details[open]')) {
+            if (!menu.contains(target)) menu.open = false;
+        }
+    });
+    const menus = document.querySelectorAll('.desktop-nav .nav-item:has(details)');
+    for (const item of menus) {
+        const group = item.querySelector('details');
+        let pending;
+        let hovered = false;
+        item.addEventListener('pointerenter', event => {
+            if (event.pointerType !== 'mouse' || group.open) return;
+            pending = setTimeout(() => {
+                hovered = true;
+                group.open = true;
+            }, 110);
+        });
+        group.querySelector('summary').addEventListener('click', event => {
+            clearTimeout(pending);
+            if (hovered && group.open && event.detail) event.preventDefault();
+            hovered = false;
+        });
+        item.addEventListener('pointerleave', () => {
+            clearTimeout(pending);
+            hovered = false;
+            if (!item.matches(':focus-within') || !item.querySelector(':focus-visible')) group.open = false;
+        });
+        item.addEventListener('focusout', event => {
+            if (!item.contains(event.relatedTarget)) group.open = false;
+        });
+        item.addEventListener('keydown', event => {
+            if (event.key !== 'Escape') return;
+            clearTimeout(pending);
+            group.open = false;
+            group.querySelector('summary').focus();
+        });
+    }
+    const head = document.getElementById('headNav');
+    const back = document.getElementById('backTop');
+    const progress = head.querySelector('.progress-bar');
+    const article = document.getElementById('articleContent');
+    const content = article || document.getElementById('main-content');
+    const compact = matchMedia('(max-width: 960px)');
+    let previousY = 0;
+    let hideBack;
+    let queued = false;
+    function updateScroll() {
+        queued = false;
+        const scroll = window.scrollY;
+        const bounds = (progress || compact.matches) && content?.getBoundingClientRect();
+        head.classList.toggle('is-scrolled', scroll > 24);
+        clearTimeout(hideBack);
+        if (scroll < 350 || !compact.matches || !bounds || bounds.bottom <= innerHeight) {
+            back.hidden = scroll < 350;
+        } else if (!back.matches(':focus-visible')) {
+            back.hidden = scroll >= previousY;
+            if (!back.hidden) hideBack = setTimeout(() => {
+                if (!back.matches(':focus-visible')) back.hidden = true;
+            }, 1800);
+        }
+        previousY = scroll;
+        if (progress && bounds) {
+            const { top, bottom, height } = bounds;
+            const amount = bottom <= innerHeight ? 1 : Math.max(0, (head.offsetHeight - top) / Math.max(1, height - innerHeight + head.offsetHeight));
+            progress.style.transform = 'scaleX(' + Math.min(amount, 1) + ')';
+        }
+    }
+    function scheduleScroll() {
+        if (!queued) requestAnimationFrame(updateScroll);
+        queued = true;
+    }
+    window.addEventListener('scroll', scheduleScroll, { passive: true });
+    window.addEventListener('resize', scheduleScroll);
+    window.addEventListener('pageshow', scheduleScroll);
+    updateScroll();
+
+    const elapsed = document.getElementById('sitetime');
+    if (elapsed) {
+        const [year, month, day] = elapsed.dataset.start.split('-').map(Number);
+        const start = Date.UTC(year, month - 1, day);
+        const today = new Date();
+        const midnight = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+        elapsed.textContent = '已运行 ' + Math.floor((midnight - start) / 86400000).toLocaleString('zh-CN') + ' 天';
+    }
+    const views = document.querySelector('.view-modes');
+    if (views) {
+        const feed = document.querySelector('.post-list');
+        function selectView(view) {
+            feed.classList.toggle('grid-view', view === 'grid');
+            for (const control of views.querySelectorAll('button')) {
+                control.setAttribute('aria-pressed', String(control.dataset.view === view));
+            }
+        }
+        try { selectView(localStorage.getItem('post-view') === 'grid' ? 'grid' : 'list'); } catch {}
+        views.hidden = false;
+        views.addEventListener('click', event => {
+            const view = event.target.closest('button')?.dataset.view;
+            if (!view) return;
+            selectView(view);
+            try { localStorage.setItem('post-view', view); } catch {}
+        });
+    }
+    const covers = document.querySelector('.solar-covers');
+    if (covers) {
+        const slides = document.querySelectorAll('.solar-copy');
+        const cycle = Number(covers.dataset.interval);
+        let index = 0;
+        let timer;
+        function step(delta) {
+            slides[index].hidden = true;
+            index = (index + delta + slides.length) % slides.length;
+            slides[index].hidden = false;
+        }
+        covers.querySelectorAll('button').forEach((button, position) => {
+            button.addEventListener('click', () => {
+                clearInterval(timer);
+                step(position ? 1 : -1);
+            });
+        });
+        if (cycle && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            timer = setInterval(() => {
+                if (!document.hidden && !window.scrollY && !slides[index].contains(document.activeElement) && document.querySelector('.solar-motion').getAttribute('aria-pressed') === 'true') step(1);
+            }, cycle);
+        }
+    }
+})();

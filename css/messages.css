@@ -1,0 +1,35 @@
+.message-composer h2 { margin: 0 0 6px; }
+#preview-note, .wall-contact { color: var(--muted); font-size: 15px; }
+.message-sky {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 128px;
+    margin: 25px 0 16px;
+    padding: 20px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(90deg, rgb(4 11 29 / 55%), transparent), #071129 url('../medias/solar/sky.webp') center / cover;
+    color: #fcf7eb;
+    text-align: center;
+    font: 600 19px/1.6 var(--serif);
+    letter-spacing: .045em;
+}
+.message-sky .glyph { width: 14px; height: 14px; margin-right: 12px; color: var(--sky-accent); }
+.message-sky .moving { flex: none; white-space: nowrap; }
+#preview-form, .wall-contact { display: flex; align-items: center; gap: 12px; }
+#preview-input { flex: auto; min-width: 0; margin: 0; padding: 9px 15px; border-radius: 9px; line-height: 1.65; font-size: 16px; }
+#preview-input::placeholder { color: var(--muted); }
+#preview-form .btn { flex: none; min-height: 46px; padding: 6px 23px; border-radius: 9px; }
+.wall-contact { flex-wrap: wrap; justify-content: space-between; margin-bottom: 0; }
+.message-composer + .wall-contact { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 27px; }
+.wall-contact a { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 520px) {
+    .message-sky { padding-inline: 12px; font-size: clamp(16px, 4.5vw, 17px); }
+    #preview-form .btn { padding-inline: 16px; }
+    .wall-contact { font-size: 14px; gap: 6px; }
+}
+@media (scripting: none) {
+    .message-composer { display: none; }
+    .message-composer + .wall-contact { padding: 0; margin: 0; border: none; }
+}

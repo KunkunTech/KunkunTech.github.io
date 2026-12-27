@@ -6,7 +6,8 @@ Original source pages and downloads: sources.json in this directory.
 NASA media use guidelines: https://www.nasa.gov/nasa-brand-center/images-and-media/
 
 Adaptations: embedded maps resized/re-encoded as WebP, redundant glTF data
-removed. Authored planetary meshes, UVs and Saturn rings are retained.
+removed, vertex attributes quantized. Authored planetary mesh topology,
+UV layout and Saturn rings are retained.
 Solar surface shading, corona, prominence effects, lighting and composition
 are artistic additions. Poster images are renders of this same scene.
 No endorsement by NASA is implied.

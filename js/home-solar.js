@@ -1,77 +1,87 @@
 import * as THREE from '../libs/three/three.module.js';
 import { GLTFLoader } from '../libs/three/GLTFLoader.js';
 
+import { frameSystem, orbitPoint, paintSky } from './solar-sky.js';
+
 // NASA/VTAD meshes and textures; provenance in medias/solar/nasa/sources.json.
 // Distances/sizes/time are art-directed, not a real-time ephemeris.
 const planets = [
     {
         name: 'mercury',
-        radius: 0.42,
-        orbit: 34,
-        phase: -1.8,
+        label: '水星',
+        radius: 6.6,
+        orbit: 216,
+        phase: 2.42,
         tilt: 0.034,
         day: 1407.6,
         year: 88
     },
     {
         name: 'venus',
-        radius: 0.85,
-        orbit: 41,
-        phase: -3.5,
+        label: '金星',
+        radius: 11.5,
+        orbit: 253,
+        phase: 3.86,
         tilt: 177.4,
         day: 5832.5,
         year: 224.7
     },
     {
         name: 'earth',
-        radius: 1.25,
-        orbit: 49,
-        phase: -2.85,
+        label: '地球',
+        radius: 22,
+        orbit: 304,
+        phase: 2.9,
         tilt: 23.4,
         day: 23.9,
         year: 365.3
     },
     {
         name: 'mars',
-        radius: 0.67,
-        orbit: 58,
-        phase: -3.8,
+        label: '火星',
+        radius: 10,
+        orbit: 356,
+        phase: 2.17,
         tilt: 25.2,
         day: 24.6,
         year: 687
     },
     {
         name: 'jupiter',
-        radius: 4.25,
-        orbit: 74,
-        phase: -2.9,
+        label: '木星',
+        radius: 51,
+        orbit: 424,
+        phase: 3.58,
         tilt: 3.1,
         day: 9.9,
         year: 4331
     },
     {
         name: 'saturn',
-        radius: 3.3,
-        orbit: 91,
-        phase: -2.65,
+        label: '土星',
+        radius: 43,
+        orbit: 557,
+        phase: 2.985,
         tilt: 26.7,
         day: 10.7,
         year: 10747
     },
     {
         name: 'uranus',
-        radius: 1.85,
-        orbit: 110,
-        phase: -3.7,
+        label: '天王星',
+        radius: 17,
+        orbit: 648,
+        phase: 2.32,
         tilt: 97.8,
         day: 17.2,
         year: 30589
     },
     {
         name: 'neptune',
-        radius: 1.8,
-        orbit: 128,
-        phase: -4.15,
+        label: '海王星',
+        radius: 15,
+        orbit: 779,
+        phase: 4.037,
         tilt: 28.3,
         day: 16.1,
         year: 59800
@@ -81,6 +91,8 @@ const canvas = document.getElementById('homeHero3dCanvas');
 const holder = document.querySelector('.home-hero-3d-scene');
 const button = document.querySelector('.solar-motion');
 const root = document.documentElement;
+const labelsButton = document.querySelector('.solar-labels-toggle');
+const labels = document.querySelector('.solar-labels');
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const assetURL = (name) =>
     new URL(`../medias/solar/nasa/${name}.glb`, import.meta.url).href;
@@ -104,20 +116,25 @@ function init() {
     renderer.toneMappingExposure = 1.1;
     renderer.setClearColor(0x020407, 1);
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(25, 1, 0.5, 900);
-    camera.position.set(0, 0, 140);
+    const camera = new THREE.OrthographicCamera(0, 1, 1, 0, 1, 10000);
+    camera.position.set(0, 0, 5000);
+    const sky = document.createElement('canvas');
+    const nebula = new Image();
+    const texture = new THREE.CanvasTexture(sky);
+    texture.encoding = THREE.sRGBEncoding;
+    texture.generateMipmaps = false;
+    texture.minFilter = THREE.LinearFilter;
+    scene.background = texture;
     const system = new THREE.Group();
     scene.add(system);
-    const sunPosition = new THREE.Vector3(42, 15, -10),
-        sunRadius = 31;
+    const sunRadius = 151;
     const sunAnchor = new THREE.Group();
-    sunAnchor.position.copy(sunPosition);
     system.add(sunAnchor);
-    const light = new THREE.PointLight(0xfff1dc, 2.7, 0, 0);
-    light.position.copy(sunPosition);
-    system.add(light, new THREE.AmbientLight(0x98b7e5, 0.09));
-    const fill = new THREE.DirectionalLight(0xabcaff, 0.15);
-    fill.position.set(-50, 20, 100);
+    const light = new THREE.PointLight(0xffecd1, 2.85, 0, 0);
+    light.position.set(0, 0, 50);
+    system.add(light, new THREE.AmbientLight(0xb5caff, 0.14));
+    const fill = new THREE.DirectionalLight(0xa2c7ff, 0.20);
+    fill.position.set(-1, 0.6, 0.75);
     scene.add(fill);
     const time = { value: 0 },
         bodies = [],
@@ -130,17 +147,16 @@ function init() {
     let paused = motion.matches,
         lost = false,
         disposed = false,
-        mobile = false;
+        view;
     let loaded = 0,
         failureCount = 0,
         ready = false;
-    const pointer = new THREE.Vector2();
     const orbitalPlane = new THREE.Quaternion().setFromEuler(
-        new THREE.Euler(0.4, 0, 0.18, 'ZXY')
+        new THREE.Euler(0.33, 0, -0.03, 'ZXY')
     );
     const vertex = `varying vec2 vUv; varying vec3 vNormal; varying vec3 vView; varying vec3 vLocal;
         void main(){vUv=uv; vLocal=normalize(position); vec4 p=modelViewMatrix*vec4(position,1.);
-        vNormal=normalize(normalMatrix*normal); vView=normalize(-p.xyz); gl_Position=projectionMatrix*p;}`;
+        vNormal=normalize(normalMatrix*normal); vView=vec3(0.,0.,1.); gl_Position=projectionMatrix*p;}`;
     const noise = `
         float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
         float noise3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
@@ -157,113 +173,47 @@ function init() {
                 float flow=noise3(vLocal*18.+vec3(0.,time*.12,time*.08));
                 vec2 warp=vec2(sin(flow*6.28+time*.12),cos(flow*6.28-time*.1))*.0012;
                 vec3 tex=texture2D(surface,vUv+warp).rgb;
-                float heat=clamp(pow(tex.g,1.6)*.82+flow*.16,0.,1.);
-                vec3 color=mix(vec3(.18,.002,.0002),vec3(1.45,.075,.002),smoothstep(.08,.55,heat));
-                color=mix(color,vec3(2.5,.65,.025),smoothstep(.44,.88,heat));
-                color=mix(color,vec3(3.1,1.25,.14),smoothstep(.85,1.,heat));
-                float edge=pow(1.-max(dot(normalize(vNormal),normalize(vView)),0.),3.);
-                color*=1.-edge*.34; color+=vec3(.8,.14,.004)*pow(edge,4.);
+                float heat=clamp(tex.g*.68+tex.r*.25+flow*.14,0.,1.);
+                vec3 color=mix(vec3(.68,.038,.006),vec3(1.85,.32,.016),smoothstep(.22,.76,heat));
+                color=mix(color,vec3(3.4,1.08,.12),smoothstep(.64,.97,heat));
+                color=mix(color,vec3(4.,2.22,.59),smoothstep(.915,1.,heat));
+                float normal=max(dot(normalize(vNormal),vView),0.);
+                color*=.58+.42*normal;
+                color+=vec3(2.1,.72,.15)*pow(1.-normal,5.);
                 gl_FragColor=vec4(color,1.);
                 #include <tonemapping_fragment>
                 #include <encodings_fragment>
             }`
         });
     }
-    // Corona follows the physical solar limb; it is not a decorative background blob.
     const corona = new THREE.Mesh(
-        new THREE.PlaneGeometry(1, 1),
+        new THREE.PlaneGeometry(sunRadius * 3.3, sunRadius * 3.3),
         new THREE.ShaderMaterial({
-            uniforms: { time, limb: { value: 0.365 } },
+            uniforms: { time },
             transparent: true,
             depthWrite: false,
             blending: THREE.AdditiveBlending,
             vertexShader:
                 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-            fragmentShader: `uniform float time;uniform float limb;varying vec2 vUv;
-        void main(){vec2 p=vUv-.5;float r=length(p),a=atan(p.y,p.x),d=max(r-limb,0.);
-        float rays=sin(a*47.+sin(a*13.+time*.23)*1.7)*.5+.5;
-        float wisps=sin(a*123.-time*.17+sin(d*140.))*.5+.5;
-        float glow=exp(-d*90.)*.9+exp(-d*23.)*.12;
-        glow*=smoothstep(limb-.005,limb+.003,r)*(1.-smoothstep(.43,.5,r));
-        glow*=.65+rays*.28+wisps*.22;gl_FragColor=vec4(vec3(1.,.32,.045)*glow,glow*.82);}`
+            fragmentShader: `uniform float time;varying vec2 vUv;
+                ${noise}
+                void main(){
+                    vec2 offset=(vUv-.5)*3.3;
+                    float distanceToSun=length(offset)-1.;
+                    if(distanceToSun<0. || distanceToSun>.65) discard;
+                    vec2 radial=normalize(offset);
+                    float flare=noise3(vec3(radial*12.,time*.09));
+                    float strands=noise3(vec3(radial*60.,distanceToSun*19.-time*.38));
+                    float ripples=noise3(vec3(radial*138.,distanceToSun*43.-time*.76));
+                    float plume=pow(flare,4.)*.2+strands*.034+ripples*.018;
+                    float tongues=1.-smoothstep(plume*.05,plume,distanceToSun);
+                    float glow=exp(-distanceToSun*38.)*.62+exp(-distanceToSun*8.)*.14;
+                    vec3 radiance=vec3(1.,.56,.17)*glow+vec3(.85,.38,.13)*tongues*(.18+ripples*.75);
+                    gl_FragColor=vec4(radiance,1.);
+                }`
         })
     );
     sunAnchor.add(corona);
-    corona.visible = false;
-    const flares = new THREE.Group();
-    sunAnchor.add(flares);
-    for (let i = 0; i < 9; i++) {
-        const points = [],
-            angle = 1.8 + i * 0.35;
-        for (let j = 0; j <= 40; j++) {
-            const t = j / 40,
-                a = angle + (t - 0.5) * 0.13,
-                r =
-                    sunRadius *
-                    (1 + Math.sin(t * Math.PI) * (0.055 + (i % 3) * 0.013));
-            points.push(
-                new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, 0.4)
-            );
-        }
-        flares.add(
-            new THREE.Mesh(
-                new THREE.TubeGeometry(
-                    new THREE.CatmullRomCurve3(points),
-                    40,
-                    0.035,
-                    4,
-                    false
-                ),
-                new THREE.MeshBasicMaterial({
-                    color: 0xff6316,
-                    transparent: true,
-                    opacity: 0.65,
-                    blending: THREE.AdditiveBlending,
-                    depthWrite: false,
-                    toneMapped: false
-                })
-            )
-        );
-    }
-    flares.visible = false;
-    let seed = 721;
-    const random = () => {
-        seed = (seed * 1664525 + 1013904223) >>> 0;
-        return seed / 4294967296;
-    };
-    const positions = [],
-        colors = [];
-    for (let i = 0; i < 1600; i++) {
-        positions.push(
-            (random() - 0.5) * 530,
-            (random() - 0.5) * 300,
-            -160 - random() * 220
-        );
-        const c = new THREE.Color(
-            i % 7 === 0 ? 0xffd6af : i % 3 === 0 ? 0x90bcd8 : 0xe4e9ef
-        ).multiplyScalar(0.22 + Math.pow(random(), 4) * 0.7);
-        colors.push(c.r, c.g, c.b);
-    }
-    const starGeometry = new THREE.BufferGeometry();
-    starGeometry.setAttribute(
-        'position',
-        new THREE.Float32BufferAttribute(positions, 3)
-    );
-    starGeometry.setAttribute(
-        'color',
-        new THREE.Float32BufferAttribute(colors, 3)
-    );
-    const stars = new THREE.Points(
-        starGeometry,
-        new THREE.PointsMaterial({
-            size: 0.34,
-            vertexColors: true,
-            transparent: true,
-            opacity: 0.8,
-            depthWrite: false
-        })
-    );
-    scene.add(stars);
     function atmosphere(radius) {
         return new THREE.Mesh(
             new THREE.SphereGeometry(radius * 1.025, 48, 24),
@@ -273,8 +223,27 @@ function init() {
                 blending: THREE.AdditiveBlending,
                 vertexShader: vertex,
                 fragmentShader: `varying vec3 vNormal;varying vec3 vView;
-            void main(){float f=pow(1.-abs(dot(normalize(vNormal),normalize(vView))),4.);gl_FragColor=vec4(vec3(.12,.48,1.)*f,f*.58);}`
+            void main(){float f=pow(1.-abs(dot(normalize(vNormal),normalize(vView))),4.);gl_FragColor=vec4(vec3(.16,.6,1.),f*.9);}`
             })
+        );
+    }
+    const ringLight = new THREE.Vector3();
+    const ringCenter = new THREE.Vector3();
+    const ringRadius = { value: 1 };
+    function shadeRings(shader) {
+        shader.uniforms.ringLight = { value: ringLight };
+        shader.uniforms.ringCenter = { value: ringCenter };
+        shader.uniforms.ringRadius = ringRadius;
+        shader.vertexShader = 'uniform vec3 ringCenter; varying vec3 toPlanet;\n' + shader.vertexShader.replace(
+            '#include <begin_vertex>',
+            '#include <begin_vertex>\n toPlanet = ringCenter - (modelMatrix * vec4(position, 1.)).xyz;'
+        );
+        shader.fragmentShader = 'uniform vec3 ringLight; uniform float ringRadius; varying vec3 toPlanet;\n' + shader.fragmentShader.replace(
+            '#include <color_fragment>',
+            `#include <color_fragment>
+            float distanceToAxis = length(cross(toPlanet, ringLight)) / ringRadius;
+            float shade = step(0., dot(toPlanet, ringLight)) * (1. - smoothstep(.83, 1.09, distanceToAxis));
+            diffuseColor.rgb *= 1. - .67 * shade;`
         );
     }
     async function loadBody(name, spec) {
@@ -313,6 +282,7 @@ function init() {
                         material.metalness = 0;
                         material.roughness = 0.88;
                         material.emissive?.set(0);
+                        if (name === 'saturn' && /ring/i.test(mesh.name)) material.onBeforeCompile = shadeRings;
                     }
                 });
                 if (name === 'sun')
@@ -323,7 +293,6 @@ function init() {
             if (!spec) {
                 sunModel = wrapper;
                 sunAnchor.add(wrapper);
-                corona.visible = flares.visible = true;
             } else {
                 const anchor = new THREE.Group(),
                     axis = new THREE.Group();
@@ -334,18 +303,13 @@ function init() {
                 anchor.add(axis);
                 if (name === 'earth') anchor.add(atmosphere(spec.radius));
                 system.add(anchor);
-                bodies.push({ ...spec, anchor, wrapper });
+                const label = document.createElement('span');
+                label.textContent = spec.label;
+                labels.append(label);
+                bodies.push({ ...spec, anchor, wrapper, label });
             }
             loaded++;
             holder.dataset.models = String(loaded);
-            renderStill();
-            if (sunModel && bodies.some((b) => b.name === 'earth')) {
-                ready = true;
-                root.classList.add('home-hero-3d-ready');
-                if (!performance.getEntriesByName('solar-ready').length)
-                    performance.mark('solar-ready');
-            }
-            schedule();
         } catch (error) {
             failureCount++;
             holder.dataset.failures = String(failureCount);
@@ -354,48 +318,73 @@ function init() {
                 root.classList.add('home-hero-3d-fallback');
         }
     }
+    function positionLabels() {
+        const { width, height, scale, east, south, titleZone, navHeight } = view;
+        const slots = [titleZone];
+        const planetsOnScreen = bodies.map(body => ({
+            left: east + body.anchor.position.x * scale,
+            top: south - body.anchor.position.y * scale,
+            radius: body.radius * scale,
+            depth: body.anchor.position.z,
+            label: body.label
+        }));
+        for (const planet of planetsOnScreen) {
+            const { left, top, radius, label, depth } = planet;
+            const hiddenBySun = depth < 0 && Math.hypot(left - east, top - south) < sunRadius * scale;
+            if (hiddenBySun || top < navHeight || top > height - 45 || left < 8 || left > width - 8) {
+                label.hidden = true;
+                continue;
+            }
+            const center = Math.round(Math.max(32, Math.min(left, width - 32)));
+            const line = [top - radius - 23, top + radius + 23].find(position => {
+                if (position < navHeight + 15 || position > height - 68) return false;
+                if (slots.some(box => center + 28 > box.left && center - 28 < box.right && position + 14 > box.top && position - 14 < box.bottom)) return false;
+                return !planetsOnScreen.some(other => other !== planet && Math.abs(other.left - center) < other.radius + 25 && Math.abs(other.top - position) < other.radius + 12);
+            });
+            label.hidden = line === undefined;
+            if (label.hidden) continue;
+            slots.push({ left: center - 28, right: center + 28, top: line - 14, bottom: line + 14 });
+            const transform = 'translate3d(' + center + 'px,' + Math.round(line) + 'px,0) translate(-50%,-50%)';
+            if (label.style.transform !== transform) label.style.transform = transform;
+        }
+    }
     function update() {
         time.value = elapsed;
-        for (const b of bodies) {
-            const phase =
-                mobile && b.name === 'jupiter'
-                    ? -2.3
-                    : mobile && b.name === 'saturn'
-                      ? -1.95
-                      : b.phase;
-            const a = phase + elapsed * 0.065 * Math.pow(88 / b.year, 0.45);
-            b.anchor.position
-                .set(b.orbit * Math.cos(a), 0, -b.orbit * Math.sin(a))
-                .applyQuaternion(orbitalPlane)
-                .add(sunPosition);
-            b.wrapper.rotation.y = elapsed * 0.18 * Math.pow(24 / b.day, 0.35);
+        const { scale, horizontal, vertical, titleZone } = view;
+        let shielded = false;
+        for (const body of bodies) {
+            const phase = body.phase + elapsed * 0.033 * Math.pow(88 / body.year, 0.45);
+            const point = orbitPoint(body.orbit, phase);
+            body.anchor.position.set(point.east * horizontal / scale, point.north * vertical / scale, point.depth);
+            const centerX = view.east + point.east * horizontal;
+            const centerY = view.south - point.north * vertical;
+            const margin = body.radius * scale + 12;
+            if (centerX + margin > titleZone.left && centerX - margin < titleZone.right &&
+                centerY + margin > titleZone.top && centerY - margin < titleZone.bottom) shielded = true;
+            if (body.name === 'saturn') {
+                ringCenter.copy(body.anchor.position).multiplyScalar(scale).add(system.position);
+                ringLight.subVectors(light.position, body.anchor.position).normalize();
+                ringRadius.value = body.radius * scale;
+            }
+            body.wrapper.rotation.y = elapsed * 0.15 * Math.pow(24 / body.day, 0.35);
         }
-        if (sunModel) sunModel.rotation.y = elapsed * 0.014;
-        stars.rotation.y = elapsed * 0.0006 + pointer.x * 0.002;
-        stars.rotation.x = pointer.y * 0.001;
-        flares.children.forEach((arc, i) => {
-            arc.material.opacity = 0.4 + 0.25 * Math.sin(elapsed * 0.35 + i);
-        });
-        scene.updateMatrixWorld(true);
-        const distance = camera.position.distanceTo(
-            sunAnchor.getWorldPosition(new THREE.Vector3())
-        );
-        const radius = sunRadius * system.scale.x;
-        corona.scale.setScalar(
-            ((radius / Math.sqrt(1 - (radius / distance) ** 2)) * 2.74) /
-                system.scale.x
-        );
-        corona.lookAt(camera.position);
-        flares.quaternion.copy(corona.quaternion);
+        if (view.shielded !== shielded) {
+            view.title.classList.toggle('shielded', shielded);
+            view.shielded = shielded;
+        }
+        if (!labels.hidden) positionLabels();
+        if (sunModel) sunModel.rotation.y = elapsed * 0.011;
     }
     function renderStill() {
-        if (disposed || lost || !visible || document.hidden) return;
+        if (!ready || disposed || lost || !visible || document.hidden) return;
         update();
         renderer.render(scene, camera);
     }
     function tick(now) {
         frame = 0;
         if (disposed || lost || !visible || document.hidden || paused) return;
+        const interval = view.width < 700 ? 1000 / 30 : 1000 / 60;
+        if (last && now - last < interval - 1) return schedule();
         elapsed += last ? Math.min((now - last) / 1000, 0.08) : 0;
         last = now;
         renderStill();
@@ -403,6 +392,7 @@ function init() {
     }
     function schedule() {
         if (
+            ready &&
             !frame &&
             !paused &&
             visible &&
@@ -418,27 +408,24 @@ function init() {
         last = 0;
     }
     function resize() {
-        const width = holder.clientWidth,
-            height = holder.clientHeight;
-        if (!width || !height) return;
-        mobile = width < 700;
-        renderer.setPixelRatio(
-            Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.6)
-        );
+        const width = holder.clientWidth;
+        const height = holder.clientHeight;
+        if (!width || !height || disposed) return;
+        const density = Math.min(window.devicePixelRatio || 1, width < 700 ? 1.65 : 1.45, Math.sqrt(3200000 / (width * height)));
+        view = frameSystem(width, height);
+        view.navHeight = document.getElementById('headNav').offsetHeight;
+        const title = document.querySelector('.solar-copy:not([hidden])');
+        view.title = title;
+        view.titleZone = { left: title.offsetLeft, right: title.offsetLeft + title.offsetWidth, top: title.offsetTop, bottom: title.offsetTop + title.offsetHeight };
+        renderer.setPixelRatio(density);
         renderer.setSize(width, height, false);
-        camera.aspect = width / height;
+        camera.right = width;
+        camera.top = height;
         camera.updateProjectionMatrix();
-        const short = mobile && height < 650;
-        system.scale.setScalar(mobile ? (short ? 0.42 : 0.48) : 1);
-        const halfWidth =
-            150 *
-            Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) *
-            camera.aspect;
-        system.position.set(
-            mobile ? -7 : halfWidth * 0.98 - sunPosition.x,
-            mobile ? (short ? 16 : 10) : 0,
-            0
-        );
+        system.position.set(view.east, height - view.south, 0);
+        system.scale.setScalar(view.scale);
+        paintSky(sky, nebula, view, planets, sunRadius, density);
+        texture.needsUpdate = true;
         renderStill();
     }
     function setPaused(value) {
@@ -450,14 +437,17 @@ function init() {
         );
         if (button) {
             button.title = paused ? '播放动画' : '暂停动画';
-            button.querySelector('i').className =
-                `fas fa-${paused ? 'play' : 'pause'}`;
         }
         stop();
         renderStill();
         schedule();
     }
     button?.addEventListener('click', () => setPaused(!paused));
+    labelsButton?.addEventListener('click', () => {
+        labels.hidden = !labels.hidden;
+        labelsButton.setAttribute('aria-pressed', String(!labels.hidden));
+        renderStill();
+    });
     motion.addEventListener('change', (e) => setPaused(e.matches));
     const observer = new IntersectionObserver(
         (entries) => {
@@ -478,18 +468,10 @@ function init() {
             schedule();
         }
     });
-    window.addEventListener('resize', resize, { passive: true });
-    holder.parentElement.addEventListener(
-        'pointermove',
-        (e) => {
-            if (!paused && e.pointerType === 'mouse')
-                pointer.set(
-                    e.clientX / window.innerWidth - 0.5,
-                    e.clientY / window.innerHeight - 0.5
-                );
-        },
-        { passive: true }
-    );
+    const sizeObserver = new ResizeObserver(() => {
+        if (view && (view.width !== holder.clientWidth || view.height !== holder.clientHeight)) resize();
+    });
+    sizeObserver.observe(holder);
     canvas.addEventListener('webglcontextlost', (e) => {
         e.preventDefault();
         lost = true;
@@ -509,6 +491,8 @@ function init() {
         if (!e.persisted) {
             disposed = true;
             observer.disconnect();
+            sizeObserver.disconnect();
+            texture.dispose();
             scene.traverse((obj) => {
                 obj.geometry?.dispose();
                 for (const m of obj.material
@@ -528,7 +512,7 @@ function init() {
         last = 0;
         schedule();
     });
-    resize();
+    nebula.src = new URL('../medias/solar/sky.webp', import.meta.url).href;
     setPaused(paused);
     // The first solar texture is small. Upgrade its map without rebuilding the scene.
     async function upgradeSun() {
@@ -562,25 +546,20 @@ function init() {
             holder.dataset.detail = 'fallback';
         }
     }
-    async function loadLane(names) {
-        for (const name of names)
-            await loadBody(
-                name,
-                planets.find((b) => b.name === name)
-            );
-    }
     async function bootstrap() {
         await Promise.all([
+            nebula.decode().catch(() => {}),
             loadBody('sun'),
-            loadBody(
-                'earth',
-                planets.find((b) => b.name === 'earth')
-            )
+            ...planets.map(planet => loadBody(planet.name, planet))
         ]);
-        if (disposed) return;
-        if (sunModel) upgradeSun();
-        loadLane(['saturn', 'jupiter', 'mercury', 'neptune']);
-        loadLane(['mars', 'venus', 'uranus']);
+        if (disposed || !sunModel || !bodies.some(body => body.name === 'earth')) return;
+        bodies.sort((first, second) => second.radius - first.radius);
+        ready = true;
+        resize();
+        root.classList.add('home-hero-3d-ready');
+        performance.mark('solar-ready');
+        schedule();
+        upgradeSun();
     }
     bootstrap();
     window.__solarHero = {

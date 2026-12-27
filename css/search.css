@@ -1,0 +1,164 @@
+#searchModal.modal {
+    margin: min(12vh, 100px) auto auto;
+    width: min(680px, calc(100% - 28px));
+    min-height: 0;
+    max-height: 78vh;
+    max-height: min(78dvh, var(--search-height, 78dvh));
+    background: var(--surface, #fffefa);
+    color: var(--ink, #152739);
+    border: 1px solid var(--line, #dce1e4);
+    border-radius: 14px;
+    box-shadow: 0 16px 60px rgb(4 16 30 / 18%);
+    overscroll-behavior: contain;
+}
+
+body.DarkMode #searchModal.modal {
+    color-scheme: dark;
+    background: var(--surface, #111e2b);
+    color: var(--ink, #e4ebf1);
+}
+
+#searchModal .modal-content {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    max-height: inherit;
+    padding: 16px clamp(18px, 4vw, 32px) 22px;
+}
+
+#searchModal .search-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+#searchModal #searchTitle {
+    color: inherit;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#searchModal button {
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent, #267386);
+    font: inherit;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+#searchModal .modal-close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    margin-right: -12px;
+    color: var(--muted, #657888);
+}
+
+#searchModal #searchInput {
+    flex: none;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line, #dce1e4);
+    box-shadow: none;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 18px;
+}
+
+#searchModal #searchInput:focus {
+    outline: none;
+    border-radius: 0;
+    border-color: var(--accent, #267386);
+    box-shadow: 0 1px var(--accent, #267386);
+}
+
+#searchModal #searchInput::placeholder,
+#searchModal #searchStatus,
+#searchModal #searchResult p {
+    color: var(--muted, #657888);
+}
+
+#searchModal #searchStatus {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#searchModal #searchResult {
+    margin: 0;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+}
+
+#searchModal #searchResult ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#searchModal #searchResult li {
+    padding: 16px 0;
+}
+
+#searchModal #searchResult li + li {
+    border-top: 1px solid var(--line, #dce1e4);
+}
+
+#searchModal #searchResult a {
+    display: block;
+    color: inherit;
+    font-size: 17px;
+    line-height: 1.6;
+    font-weight: 600;
+    scroll-margin: 12px;
+}
+
+#searchModal #searchResult p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+#searchModal #searchResult mark {
+    background: rgb(226 164 62 / 20%);
+    background: color-mix(in srgb, var(--warm, #da9936) 22%, transparent);
+    color: inherit;
+}
+
+#searchModal button:hover,
+#searchModal #searchResult a:hover {
+    color: var(--accent, #267386);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+#searchModal :is(button, a):focus-visible {
+    outline: 2px solid var(--accent, #267386);
+    outline-offset: -2px;
+}
+
+@media (max-width: 600px), (max-height: 540px) {
+    #searchModal.modal {
+        margin-top: 4dvh;
+        max-height: 90vh;
+        max-height: min(90dvh, var(--search-height, 90dvh));
+    }
+
+    #searchModal .modal-content {
+        padding-block: 8px 14px;
+    }
+
+    #searchModal #searchInput {
+        font-size: 16px;
+    }
+}
