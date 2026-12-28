@@ -1,92 +1,8 @@
 import * as THREE from '../libs/three/three.module.js';
 import { GLTFLoader } from '../libs/three/GLTFLoader.js';
 
-import { frameSystem, orbitPoint, paintSky } from './solar-sky.js';
+import { frameSystem, orbitPoint, paintSky, pixelDensity, planets, sunRadius } from './solar-sky.js';
 
-// NASA/VTAD meshes and textures; provenance in medias/solar/nasa/sources.json.
-// Distances/sizes/time are art-directed, not a real-time ephemeris.
-const planets = [
-    {
-        name: 'mercury',
-        label: '水星',
-        radius: 6.6,
-        orbit: 216,
-        phase: 2.42,
-        tilt: 0.034,
-        day: 1407.6,
-        year: 88
-    },
-    {
-        name: 'venus',
-        label: '金星',
-        radius: 11.5,
-        orbit: 253,
-        phase: 3.86,
-        tilt: 177.4,
-        day: 5832.5,
-        year: 224.7
-    },
-    {
-        name: 'earth',
-        label: '地球',
-        radius: 22,
-        orbit: 304,
-        phase: 2.9,
-        tilt: 23.4,
-        day: 23.9,
-        year: 365.3
-    },
-    {
-        name: 'mars',
-        label: '火星',
-        radius: 10,
-        orbit: 356,
-        phase: 2.17,
-        tilt: 25.2,
-        day: 24.6,
-        year: 687
-    },
-    {
-        name: 'jupiter',
-        label: '木星',
-        radius: 51,
-        orbit: 424,
-        phase: 3.58,
-        tilt: 3.1,
-        day: 9.9,
-        year: 4331
-    },
-    {
-        name: 'saturn',
-        label: '土星',
-        radius: 43,
-        orbit: 557,
-        phase: 2.985,
-        tilt: 26.7,
-        day: 10.7,
-        year: 10747
-    },
-    {
-        name: 'uranus',
-        label: '天王星',
-        radius: 17,
-        orbit: 648,
-        phase: 2.32,
-        tilt: 97.8,
-        day: 17.2,
-        year: 30589
-    },
-    {
-        name: 'neptune',
-        label: '海王星',
-        radius: 15,
-        orbit: 779,
-        phase: 4.037,
-        tilt: 28.3,
-        day: 16.1,
-        year: 59800
-    }
-];
 const canvas = document.getElementById('homeHero3dCanvas');
 const holder = document.querySelector('.home-hero-3d-scene');
 const button = document.querySelector('.solar-motion');
@@ -120,14 +36,8 @@ function init() {
     camera.position.set(0, 0, 5000);
     const sky = document.createElement('canvas');
     const nebula = new Image();
-    const texture = new THREE.CanvasTexture(sky);
-    texture.encoding = THREE.sRGBEncoding;
-    texture.generateMipmaps = false;
-    texture.minFilter = THREE.LinearFilter;
-    scene.background = texture;
     const system = new THREE.Group();
     scene.add(system);
-    const sunRadius = 151;
     const sunAnchor = new THREE.Group();
     system.add(sunAnchor);
     const light = new THREE.PointLight(0xffecd1, 2.85, 0, 0);
@@ -190,7 +100,6 @@ function init() {
         new THREE.PlaneGeometry(sunRadius * 3.3, sunRadius * 3.3),
         new THREE.ShaderMaterial({
             uniforms: { time },
-            transparent: true,
             depthWrite: false,
             blending: THREE.AdditiveBlending,
             vertexShader:
@@ -213,7 +122,14 @@ function init() {
                 }`
         })
     );
-    sunAnchor.add(corona);
+    corona.renderOrder = -2;
+    const coronaDepth = new THREE.Mesh(
+        new THREE.RingGeometry(sunRadius * 0.99, sunRadius * 1.02, 256),
+        new THREE.MeshBasicMaterial({ colorWrite: false })
+    );
+    coronaDepth.position.z = -1;
+    coronaDepth.renderOrder = -1;
+    sunAnchor.add(corona, coronaDepth);
     function atmosphere(radius) {
         return new THREE.Mesh(
             new THREE.SphereGeometry(radius * 1.025, 48, 24),
@@ -248,9 +164,11 @@ function init() {
     }
     async function loadBody(name, spec) {
         try {
-            const gltf = await loader.loadAsync(
-                assetURL(name === 'sun' ? 'sun-preview' : name)
-            );
+            const gltf = await loader.loadAsync(assetURL(name)).catch(error => {
+                if (name !== 'sun' || disposed) throw error;
+                holder.dataset.detail = 'fallback';
+                return loader.loadAsync(assetURL('sun-preview'));
+            });
             if (disposed) return;
             const model = gltf.scene;
             const globe =
@@ -314,8 +232,7 @@ function init() {
             failureCount++;
             holder.dataset.failures = String(failureCount);
             console.warn(`Solar model unavailable: ${name}`, error);
-            if (name === 'sun' || name === 'earth')
-                root.classList.add('home-hero-3d-fallback');
+            root.classList.add('home-hero-3d-fallback');
         }
     }
     function positionLabels() {
@@ -379,6 +296,10 @@ function init() {
         if (!ready || disposed || lost || !visible || document.hidden) return;
         update();
         renderer.render(scene, camera);
+        if (!root.classList.contains('home-hero-3d-ready')) {
+            root.classList.add('home-hero-3d-ready');
+            performance.mark('solar-ready');
+        }
     }
     function tick(now) {
         frame = 0;
@@ -411,7 +332,7 @@ function init() {
         const width = holder.clientWidth;
         const height = holder.clientHeight;
         if (!width || !height || disposed) return;
-        const density = Math.min(window.devicePixelRatio || 1, width < 700 ? 1.65 : 1.45, Math.sqrt(3200000 / (width * height)));
+        const density = pixelDensity(width, height);
         view = frameSystem(width, height);
         view.navHeight = document.getElementById('headNav').offsetHeight;
         const title = document.querySelector('.solar-copy:not([hidden])');
@@ -424,8 +345,13 @@ function init() {
         camera.updateProjectionMatrix();
         system.position.set(view.east, height - view.south, 0);
         system.scale.setScalar(view.scale);
-        paintSky(sky, nebula, view, planets, sunRadius, density);
-        texture.needsUpdate = true;
+        paintSky(sky, nebula, view, density);
+        scene.background?.dispose();
+        const texture = new THREE.CanvasTexture(sky);
+        texture.encoding = THREE.sRGBEncoding;
+        texture.generateMipmaps = false;
+        texture.minFilter = THREE.LinearFilter;
+        scene.background = texture;
         renderStill();
     }
     function setPaused(value) {
@@ -482,7 +408,6 @@ function init() {
     canvas.addEventListener('webglcontextrestored', () => {
         lost = false;
         root.classList.remove('home-hero-3d-fallback');
-        if (ready) root.classList.add('home-hero-3d-ready');
         renderStill();
         schedule();
     });
@@ -492,7 +417,7 @@ function init() {
             disposed = true;
             observer.disconnect();
             sizeObserver.disconnect();
-            texture.dispose();
+            scene.background?.dispose();
             scene.traverse((obj) => {
                 obj.geometry?.dispose();
                 for (const m of obj.material
@@ -512,54 +437,20 @@ function init() {
         last = 0;
         schedule();
     });
-    nebula.src = new URL('../medias/solar/sky.webp', import.meta.url).href;
+    nebula.src = document.getElementById('solar-still')?.dataset.sky || new URL('../medias/solar/sky.webp', import.meta.url).href;
     setPaused(paused);
-    // The first solar texture is small. Upgrade its map without rebuilding the scene.
-    async function upgradeSun() {
-        try {
-            const detail = await loader.loadAsync(assetURL('sun'));
-            let map;
-            detail.scene.traverse((mesh) => {
-                if (!mesh.isMesh) return;
-                map = mesh.material.emissiveMap || mesh.material.map || map;
-                mesh.geometry.dispose();
-                mesh.material.dispose();
-            });
-            if (!map) return;
-            if (disposed) {
-                map.dispose();
-                return;
-            }
-            map.anisotropy = Math.min(
-                4,
-                renderer.capabilities.getMaxAnisotropy()
-            );
-            sunModel.traverse((mesh) => {
-                if (!mesh.isMesh) return;
-                mesh.material.uniforms.surface.value.dispose();
-                mesh.material.uniforms.surface.value = map;
-            });
-            holder.dataset.detail = 'ready';
-            renderStill();
-        } catch (_) {
-            // The low-bandwidth solar model remains fully usable if detail fails.
-            holder.dataset.detail = 'fallback';
-        }
-    }
     async function bootstrap() {
         await Promise.all([
             nebula.decode().catch(() => {}),
             loadBody('sun'),
             ...planets.map(planet => loadBody(planet.name, planet))
         ]);
-        if (disposed || !sunModel || !bodies.some(body => body.name === 'earth')) return;
+        if (disposed || failureCount || !sunModel || bodies.length !== planets.length) return;
         bodies.sort((first, second) => second.radius - first.radius);
         ready = true;
         resize();
-        root.classList.add('home-hero-3d-ready');
-        performance.mark('solar-ready');
         schedule();
-        upgradeSun();
+        if (!holder.dataset.detail) holder.dataset.detail = 'ready';
     }
     bootstrap();
     window.__solarHero = {

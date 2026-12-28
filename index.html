@@ -13,7 +13,7 @@
     
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kunkun&#39;s Secrets">
-    <meta property="og:image" content="https://kunkuntech.vercel.app/medias/solar/nasa/poster.webp?v=926dbd6ffb">
+    <meta property="og:image" content="https://kunkuntech.vercel.app/medias/solar/nasa/poster.webp?v=e0dcb8d5be">
     
     
     
@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="/css/my.css?v=9edc058c46">
     <link rel="stylesheet" href="/css/search.css?v=95e69da35e">
     
-    <link rel="stylesheet" href="/css/solar.css?v=ad10a757b0">
+    <link rel="stylesheet" href="/css/solar.css?v=28c8ac3fed">
     
     
     <link rel="stylesheet" href="/css/collections.css?v=948ff44c82">
@@ -42,9 +42,10 @@
     
     
     
-<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Kunkun's Secrets" type="application/atom+xml">
-
+    
+<meta name="generator" content="Hexo 7.3.0">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="Kunkun's Secrets" type="application/atom+xml">
 </head>
 
 <body id="top" class="home-3d-hero-page">
@@ -117,6 +118,10 @@
             <ul class="sub-nav">
                 
                 <li><a href="/musics/">歌单</a></li>
+                
+                <li><a href="/movies/">电影</a></li>
+                
+                <li><a href="/books/">书籍</a></li>
                 
             </ul>
         </details>
@@ -213,6 +218,10 @@
                 
                 <li><a href="/musics/">歌单</a></li>
                 
+                <li><a href="/movies/">电影</a></li>
+                
+                <li><a href="/books/">书籍</a></li>
+                
             </ul>
         </details>
         
@@ -248,14 +257,27 @@
 
 <section class="solar-hero index-cover" aria-label="太阳系">
     <div class="home-hero-3d-scene" aria-hidden="true">
-        <picture class="solar-poster">
-            <source media="(min-aspect-ratio: 19/10)" srcset="/medias/solar/nasa/poster-landscape.webp?v=d7d87c6c2d">
-            <source media="(min-aspect-ratio: 14/10)" srcset="/medias/solar/nasa/poster.webp?v=926dbd6ffb">
-            <source media="(min-aspect-ratio: 108/100)" srcset="/medias/solar/nasa/poster-compact.webp?v=c23923a105">
-            <source media="(min-aspect-ratio: 65/100)" srcset="/medias/solar/nasa/poster-tablet.webp?v=142c9b89c7">
-            <source media="(min-aspect-ratio: 51/100)" srcset="/medias/solar/nasa/poster-small.webp?v=325e42e96c">
-            <img src="/medias/solar/nasa/poster-mobile.webp?v=bcfe62ac91" alt="" width="390" height="844" fetchpriority="high">
-        </picture>
+        <div class="solar-poster">
+            <canvas id="solar-still" data-atlas="/medias/solar/nasa/atlas.webp?v=ee79b949b2" data-sky="/medias/solar/sky.webp?v=6a6a2c7698"></canvas>
+            <template id="solar-static"><picture>
+    <source media="(min-aspect-ratio: 19/10)" srcset="/medias/solar/nasa/poster-landscape.webp?v=580a5eed10">
+    <source media="(min-aspect-ratio: 14/10)" srcset="/medias/solar/nasa/poster.webp?v=e0dcb8d5be">
+    <source media="(min-aspect-ratio: 108/100)" srcset="/medias/solar/nasa/poster-compact.webp?v=d35e853e7a">
+    <source media="(min-aspect-ratio: 65/100)" srcset="/medias/solar/nasa/poster-tablet.webp?v=0f49188480">
+    <source media="(min-aspect-ratio: 51/100)" srcset="/medias/solar/nasa/poster-small.webp?v=99f23ee62d">
+    <img src="/medias/solar/nasa/poster-mobile.webp?v=2342c4f86d" alt="" width="390" height="844" fetchpriority="high">
+</picture>
+</template>
+            <noscript><picture>
+    <source media="(min-aspect-ratio: 19/10)" srcset="/medias/solar/nasa/poster-landscape.webp?v=580a5eed10">
+    <source media="(min-aspect-ratio: 14/10)" srcset="/medias/solar/nasa/poster.webp?v=e0dcb8d5be">
+    <source media="(min-aspect-ratio: 108/100)" srcset="/medias/solar/nasa/poster-compact.webp?v=d35e853e7a">
+    <source media="(min-aspect-ratio: 65/100)" srcset="/medias/solar/nasa/poster-tablet.webp?v=0f49188480">
+    <source media="(min-aspect-ratio: 51/100)" srcset="/medias/solar/nasa/poster-small.webp?v=99f23ee62d">
+    <img src="/medias/solar/nasa/poster-mobile.webp?v=2342c4f86d" alt="" width="390" height="844" fetchpriority="high">
+</picture>
+</noscript>
+        </div>
         <canvas id="homeHero3dCanvas"></canvas>
         <div class="solar-labels" hidden></div>
     </div>
@@ -308,6 +330,20 @@
     </div>
 </section>
 <script>
+    (() => {
+        const still = document.getElementById('solar-still');
+        const fallback = () => still.replaceWith(document.getElementById('solar-static').content.cloneNode(true));
+        if (navigator.connection?.saveData || !window.ResizeObserver) return fallback();
+        const atlas = new Image();
+        const sky = new Image();
+        atlas.fetchPriority = 'high';
+        sky.fetchPriority = 'high';
+        atlas.src = still.dataset.atlas;
+        sky.src = still.dataset.sky;
+        import('/js/solar-sky.js?v=0357a2d995')
+            .then(module => module.showStill(still, atlas, sky))
+            .catch(fallback);
+    })();
     if (!location.hash && !scrollY) {
         const hero = document.querySelector('.solar-hero');
         const revealCovers = () => document.documentElement.classList.remove('defer-post-covers');
@@ -318,8 +354,8 @@
     }
 </script>
 <script type="module">
-    if (!navigator.connection?.saveData) {
-        const loadScene = () => import('/js/home-solar.bundle.js?v=ba8be09405').catch(() => {
+    if (!navigator.connection?.saveData && window.ResizeObserver) {
+        const loadScene = () => import('/js/home-solar.bundle.js?v=c735725c9b').catch(() => {
             document.documentElement.classList.add('home-hero-3d-fallback');
         });
         if (location.hash && 'IntersectionObserver' in window) {
@@ -623,9 +659,7 @@
         </div>
         <div class="foot-tools">
             <div class="music-platform-link">
-    <a href="https://music.163.com/#/playlist?id=5421219104" target="_blank" rel="noopener noreferrer">
-        <svg class="glyph glyph-music" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5l11-2v12"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg> 网易云歌单
-    </a>
+    <a href="/musics/"><svg class="glyph glyph-music" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5l11-2v12"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg> 听歌</a>
 </div>
 
             

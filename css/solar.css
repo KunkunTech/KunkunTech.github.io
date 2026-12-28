@@ -15,7 +15,7 @@
 .solar-title span, .solar-ornament, .home-hero-3d-scene::after { transition: color 180ms ease, background-color 180ms ease; }
 .defer-post-covers #main-content img.cover-photo { display: none; }
 .solar-hero a, .solar-hero button { color: inherit; }
-.home-hero-3d-scene, .solar-poster, .solar-poster img, #homeHero3dCanvas,
+.home-hero-3d-scene, .solar-poster, .solar-poster img, #solar-still, #homeHero3dCanvas,
 .home-hero-3d-scene::after, .solar-labels {
     position: absolute;
     inset: 0;
@@ -25,9 +25,10 @@
 }
 .home-hero-3d-scene { z-index: -1; }
 .solar-poster img { object-fit: cover; object-position: right 38%; }
-#homeHero3dCanvas { opacity: 0; transition: opacity 0.55s ease; }
+#homeHero3dCanvas { opacity: 0; }
+.home-hero-3d-ready .solar-poster { display: none; }
 .home-hero-3d-ready #homeHero3dCanvas { opacity: 1; }
-.home-hero-3d-fallback #homeHero3dCanvas { opacity: 0; transition: none; }
+.home-hero-3d-fallback #homeHero3dCanvas { opacity: 0; }
 .home-hero-3d-scene::after {
     content: '';
     background: linear-gradient(180deg, rgb(2 6 17 / 69%), transparent 20%, transparent 77%, rgb(1 5 14 / 64%)),

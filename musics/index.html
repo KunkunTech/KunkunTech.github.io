@@ -5,15 +5,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="keywords" content="歌单, Kunkun&#39;s Secrets">
-    <meta name="description" content="Kunkun 的个人博客，记录科研笔记、技术学习与生活。世界很暗，但是你来了。">
+    <meta name="description" content="在这里听我的 Apple Music 歌单 Building Memory，或切换到 Spotify 的 Deep Focus。">
     <link rel="canonical" href="https://kunkuntech.vercel.app/musics/">
     <meta property="og:title" content="歌单 | Kunkun&#39;s Secrets">
-    <meta property="og:description" content="Kunkun 的个人博客，记录科研笔记、技术学习与生活。世界很暗，但是你来了。">
+    <meta property="og:description" content="在这里听我的 Apple Music 歌单 Building Memory，或切换到 Spotify 的 Deep Focus。">
     <meta property="og:url" content="https://kunkuntech.vercel.app/musics/">
     
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kunkun&#39;s Secrets">
-    <meta property="og:image" content="https://kunkuntech.vercel.app/medias/solar/nasa/poster.webp?v=926dbd6ffb">
+    <meta property="og:image" content="https://kunkuntech.vercel.app/medias/solar/nasa/poster.webp?v=e0dcb8d5be">
     
     
     
@@ -36,13 +36,14 @@
     
     
     
-    <link rel="stylesheet" href="/css/reading.css?v=536cd32991">
+    
+    <link rel="stylesheet" href="/css/media.css?v=460b82df53">
     
     
     
-<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Kunkun's Secrets" type="application/atom+xml">
-
+<meta name="generator" content="Hexo 7.3.0">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="Kunkun's Secrets" type="application/atom+xml">
 </head>
 
 <body id="top" class="inner-page">
@@ -115,6 +116,10 @@
             <ul class="sub-nav">
                 
                 <li><a href="/musics/">歌单</a></li>
+                
+                <li><a href="/movies/">电影</a></li>
+                
+                <li><a href="/books/">书籍</a></li>
                 
             </ul>
         </details>
@@ -211,6 +216,10 @@
                 
                 <li><a href="/musics/">歌单</a></li>
                 
+                <li><a href="/movies/">电影</a></li>
+                
+                <li><a href="/books/">书籍</a></li>
+                
             </ul>
         </details>
         
@@ -250,21 +259,67 @@
     </div>
 </div>
 
-<main id="main-content" class="container simple-page">
-    <section class="reading-surface prose" id="articleContent"><h2 id="网易云歌单"><a class="header-anchor" href="#网易云歌单"></a>网易云歌单</h2>
-<p><a target="_blank" rel="noopener" href="https://music.163.com/#/playlist?id=5421219104">在网易云音乐打开歌单</a></p>
-<p><button type="button" class="btn" id="load-music"><i class="fas fa-play" aria-hidden="true"></i> 打开播放器</button></p>
-<iframe id="music-frame" title="网易云歌单播放器" width="100%" height="450" style="border:0" hidden=""></iframe>
-<script>
-document.getElementById('load-music').addEventListener('click', function () {
-    const frame = document.getElementById('music-frame');
-    frame.src = 'https://music.163.com/outchain/player?type=0&id=5421219104&auto=0&height=430';
-    frame.hidden = false;
-    this.hidden = true;
-});
-</script>
-</section>
+
+<main id="main-content" class="container media-page">
+    
+<nav class="media-nav" aria-label="媒体">
+    
+    <a href="/musics/" aria-current="page">
+        歌单<span>02</span>
+    </a>
+    
+    <a href="/movies/">
+        电影<span>44</span>
+    </a>
+    
+    <a href="/books/">
+        书籍<span>05</span>
+    </a>
+    
+</nav>
+
+    <section class="listening-room" data-current="apple" aria-labelledby="playlist-title">
+        <div class="record-art" aria-hidden="true">
+            <div class="record-disc"></div>
+            <div class="record-jacket">
+                <div class="jacket-sky"><i></i><i></i><i></i></div>
+                <span class="jacket-code">SIDE&nbsp; A &nbsp; / &nbsp; 01</span>
+                <span class="jacket-mark"><svg class="glyph glyph-star" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 0C13.6 9.6 14.4 10.4 24 12 14.4 13.6 13.6 14.4 12 24 10.4 14.4 9.6 13.6 0 12 9.6 10.4 10.4 9.6 12 0Z"/></svg></span>
+            </div>
+        </div>
+        <div class="music-player" hidden>
+            <iframe id="music-frame" title="Apple Music · Building Memory" height="450" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <div class="player-state" role="status"></div>
+        </div>
+        <div class="record-copy">
+            <div class="eyebrow"><svg class="glyph glyph-music" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5l11-2v12"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg><span id="playlist-platform">Apple Music</span></div>
+            <h2 id="playlist-title">Building Memory</h2>
+            <div class="record-actions">
+                <button type="button" id="load-music" aria-controls="music-frame" aria-expanded="false" hidden>
+                    <svg class="glyph glyph-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="m7 4 12 8-12 8Z"/></svg><svg class="glyph glyph-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg><span>打开播放器</span>
+                </button>
+                <a id="open-music" href="https://music.apple.com/cn/playlist/building-memory/pl.u-LdbqebdCxAXq6r5" target="_blank" rel="noopener noreferrer"><span>在 Apple Music 打开</span><svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+            <p class="record-note"><span>点击后加载官方播放器。能否完整播放取决于你的账号和所在地区。</span><span hidden>播放器没有显示？<button type="button" id="retry-music">重新加载</button>，或在原平台打开。完整播放取决于账号和地区。</span></p>
+        </div>
+    </section>
+    <nav class="record-rack" aria-label="切换歌单">
+        
+        <a href="https://music.apple.com/cn/playlist/building-memory/pl.u-LdbqebdCxAXq6r5" data-provider="apple" data-embed="https://embed.music.apple.com/cn/playlist/building-memory/pl.u-LdbqebdCxAXq6r5" target="_blank" rel="noopener noreferrer" aria-current="true">
+            <span class="track-index">01</span>
+            <span><span class="track-platform">Apple Music</span><strong>Building Memory</strong></span>
+            <span class="track-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </a>
+        
+        <a href="https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ" data-provider="spotify" data-embed="https://open.spotify.com/embed/playlist/37i9dQZF1DWZeKCadgRdKQ" target="_blank" rel="noopener noreferrer">
+            <span class="track-index">02</span>
+            <span><span class="track-platform">Spotify</span><strong>Deep Focus</strong></span>
+            <span class="track-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </a>
+        
+    </nav>
 </main>
+<script defer src="/js/music.js?v=b308c48de0"></script>
 
     
     <footer class="site-foot">
@@ -277,9 +332,7 @@ document.getElementById('load-music').addEventListener('click', function () {
         </div>
         <div class="foot-tools">
             <div class="music-platform-link">
-    <a href="https://music.163.com/#/playlist?id=5421219104" target="_blank" rel="noopener noreferrer">
-        <svg class="glyph glyph-music" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5l11-2v12"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg> 网易云歌单
-    </a>
+    <a href="/musics/"><svg class="glyph glyph-music" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5l11-2v12"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg> 听歌</a>
 </div>
 
             

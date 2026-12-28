@@ -5,15 +5,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="keywords" content="电影, Kunkun&#39;s Secrets">
-    <meta name="description" content="Kunkun 的个人博客，记录科研笔记、技术学习与生活。世界很暗，但是你来了。">
+    <meta name="description" content="我的豆瓣片单，收录想看和看过的电影。">
     <link rel="canonical" href="https://kunkuntech.vercel.app/movies/">
     <meta property="og:title" content="电影 | Kunkun&#39;s Secrets">
-    <meta property="og:description" content="Kunkun 的个人博客，记录科研笔记、技术学习与生活。世界很暗，但是你来了。">
+    <meta property="og:description" content="我的豆瓣片单，收录想看和看过的电影。">
     <meta property="og:url" content="https://kunkuntech.vercel.app/movies/">
     
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kunkun&#39;s Secrets">
-    <meta property="og:image" content="https://kunkuntech.vercel.app/medias/solar/nasa/poster.webp?v=926dbd6ffb">
+    <meta property="og:image" content="https://kunkuntech.vercel.app/medias/solar/nasa/poster.webp?v=e0dcb8d5be">
     
     
     
@@ -36,13 +36,14 @@
     
     
     
-    <link rel="stylesheet" href="/css/reading.css?v=536cd32991">
+    
+    <link rel="stylesheet" href="/css/media.css?v=460b82df53">
     
     
     
-<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Kunkun's Secrets" type="application/atom+xml">
-
+<meta name="generator" content="Hexo 7.3.0">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="Kunkun's Secrets" type="application/atom+xml">
 </head>
 
 <body id="top" class="inner-page">
@@ -107,7 +108,7 @@
         
     </li>
     
-    <li class="nav-item">
+    <li class="nav-item current">
         
         
         <details class="nav-group">
@@ -115,6 +116,10 @@
             <ul class="sub-nav">
                 
                 <li><a href="/musics/">歌单</a></li>
+                
+                <li><a href="/movies/">电影</a></li>
+                
+                <li><a href="/books/">书籍</a></li>
                 
             </ul>
         </details>
@@ -202,14 +207,18 @@
         
     </li>
     
-    <li class="nav-item">
+    <li class="nav-item current">
         
         
-        <details class="nav-group">
+        <details class="nav-group" open>
             <summary aria-label="媒体子菜单">媒体<svg class="glyph glyph-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
             <ul class="sub-nav">
                 
                 <li><a href="/musics/">歌单</a></li>
+                
+                <li><a href="/movies/">电影</a></li>
+                
+                <li><a href="/books/">书籍</a></li>
                 
             </ul>
         </details>
@@ -250,22 +259,535 @@
     </div>
 </div>
 
-<main id="main-content" class="container simple-page">
-    <section id="articleContent" class="reading-surface prose">
-        <h2 id="下一部，看什么？"><a class="header-anchor" href="#下一部，看什么？"></a>下一部，看什么？</h2>
-<p>豆瓣片单暂时无法同步。有没有一部散场后还让你念念不忘的电影？欢迎把片名分享给我。</p>
 
-        
-        <div class="shelf-actions">
-            
-            <a class="btn" href="mailto:18811011899@163.com?subject=%E6%8E%A8%E8%8D%90%E4%B8%80%E9%83%A8%E7%94%B5%E5%BD%B1"><svg class="glyph glyph-email" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>推荐一部电影</a>
-            
-            <a href="/archives/">浏览文章 <svg class="glyph glyph-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-        </div>
-        
-    </section>
+<main id="main-content" class="container media-page">
     
+<nav class="media-nav" aria-label="媒体">
+    
+    <a href="/musics/">
+        歌单<span>02</span>
+    </a>
+    
+    <a href="/movies/" aria-current="page">
+        电影<span>44</span>
+    </a>
+    
+    <a href="/books/">
+        书籍<span>05</span>
+    </a>
+    
+</nav>
+
+    <section class="shelf" aria-label="豆瓣片单">
+        <div class="shelf-toolbar" hidden>
+            <div class="shelf-filters" role="group" aria-label="按状态筛选">
+                <button type="button" data-filter="all" aria-pressed="true">全部 <span>44</span></button>
+                
+                <button type="button" data-filter="wish" aria-pressed="false">想看 <span>5</span></button>
+                
+                <button type="button" data-filter="done" aria-pressed="false">已看 <span>39</span></button>
+                
+            </div>
+            <label class="shelf-search"><svg class="glyph glyph-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="搜索片名" placeholder="搜索片名" autocomplete="off"></label>
+        </div>
+        <div class="shelf-meta">
+            <span>豆瓣存档 · <time datetime="2021-08-10">2021.08.10</time></span>
+            <span role="status" data-unit="部">共 44 部</span>
+        </div>
+        <ol class="shelf-list film-list">
+            
+            <li data-status="wish">
+                <a href="https://movie.douban.com/subject/30170847/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">01</span>
+                    <span class="film-title"><strong>神偷奶爸4</strong><small>Despicable Me 4</small></span>
+                    
+                    <span class="shelf-status">想看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="wish">
+                <a href="https://movie.douban.com/subject/26258779/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">02</span>
+                    <span class="film-title"><strong>银河护卫队3</strong><small>Guardians of the Galaxy Vol. 3</small></span>
+                    
+                    <span class="shelf-status">想看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="wish">
+                <a href="https://movie.douban.com/subject/30304994/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">03</span>
+                    <span class="film-title"><strong>奇异博士2</strong><small>Doctor Strange in the Multiverse of Madness</small></span>
+                    
+                    <span class="shelf-status">想看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="wish">
+                <a href="https://movie.douban.com/subject/34801038/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">04</span>
+                    <span class="film-title"><strong>黑客帝国4</strong><small>The Matrix Resurrections</small></span>
+                    
+                    <span class="shelf-status">想看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="wish">
+                <a href="https://movie.douban.com/subject/27056396/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">05</span>
+                    <span class="film-title"><strong>宝贝老板2</strong><small>The Boss Baby: Family Business</small></span>
+                    
+                    <span class="shelf-status">想看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/25812712/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">06</span>
+                    <span class="film-title"><strong>神偷奶爸3</strong><small>Despicable Me 3</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/4915857/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">07</span>
+                    <span class="film-title"><strong>神偷奶爸2</strong><small>Despicable Me 2</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/1292001/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">08</span>
+                    <span class="film-title"><strong>海上钢琴师</strong><small>La leggenda del pianista sull&#39;oceano</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/1849031/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">09</span>
+                    <span class="film-title"><strong>当幸福来敲门</strong><small>The Pursuit of Happyness</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/1652587/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">10</span>
+                    <span class="film-title"><strong>阿凡达</strong><small>Avatar</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/4920389/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">11</span>
+                    <span class="film-title"><strong>头号玩家</strong><small>Ready Player One</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/3287562/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">12</span>
+                    <span class="film-title"><strong>神偷奶爸</strong><small>Despicable Me</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/11026735/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">13</span>
+                    <span class="film-title"><strong>超能陆战队</strong><small>Big Hero 6</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/26683290/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">14</span>
+                    <span class="film-title"><strong>你的名字。</strong><small>君の名は。</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/3793023/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">15</span>
+                    <span class="film-title"><strong>三傻大闹宝莱坞</strong><small>3 Idiots</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/1889243/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">16</span>
+                    <span class="film-title"><strong>星际穿越</strong><small>Interstellar</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/3541415/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">17</span>
+                    <span class="film-title"><strong>盗梦空间</strong><small>Inception</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/26752088/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">18</span>
+                    <span class="film-title"><strong>我不是药神</strong></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/26794435/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">19</span>
+                    <span class="film-title"><strong>哪吒之魔童降世</strong></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/1291561/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">20</span>
+                    <span class="film-title"><strong>千与千寻</strong><small>千と千尋の神隠し</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/20495023/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">21</span>
+                    <span class="film-title"><strong>寻梦环游记</strong><small>Coco</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/26213252/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">22</span>
+                    <span class="film-title"><strong>惊奇队长</strong><small>Captain Marvel</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/25937854/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">23</span>
+                    <span class="film-title"><strong>银河护卫队2</strong><small>Guardians of the Galaxy Vol. 2</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/7065154/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">24</span>
+                    <span class="film-title"><strong>银河护卫队</strong><small>Guardians of the Galaxy</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/3025375/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">25</span>
+                    <span class="film-title"><strong>奇异博士</strong><small>Doctor Strange</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/1302467/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">26</span>
+                    <span class="film-title"><strong>黑客帝国3：矩阵革命</strong><small>The Matrix Revolutions</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/1304141/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">27</span>
+                    <span class="film-title"><strong>黑客帝国2：重装上阵</strong><small>The Matrix Reloaded</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/1291843/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">28</span>
+                    <span class="film-title"><strong>黑客帝国</strong><small>The Matrix</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/1780330/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">29</span>
+                    <span class="film-title"><strong>致命魔术</strong><small>The Prestige</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/30454227/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">30</span>
+                    <span class="film-title"><strong>摩登家庭 第十一季</strong><small>Modern Family Season 11</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/4051753/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">31</span>
+                    <span class="film-title"><strong>大侦探福尔摩斯2：诡影游戏</strong><small>Sherlock Holmes: A Game of Shadows</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/2998270/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">32</span>
+                    <span class="film-title"><strong>大侦探福尔摩斯</strong><small>Sherlock Holmes</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/27024903/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">33</span>
+                    <span class="film-title"><strong>天才枪手</strong><small>ฉลาดเกมส์โกง</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/5045678/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">34</span>
+                    <span class="film-title"><strong>大鱼海棠</strong></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/26416603/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">35</span>
+                    <span class="film-title"><strong>萨利机长</strong><small>Sully</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/35096844/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">36</span>
+                    <span class="film-title"><strong>送你一朵小红花</strong></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/26871906/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">37</span>
+                    <span class="film-title"><strong>灰猎犬号</strong><small>Greyhound</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/27060077/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">38</span>
+                    <span class="film-title"><strong>绿皮书</strong><small>Green Book</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/25662337/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">39</span>
+                    <span class="film-title"><strong>惊天魔盗团2</strong><small>Now You See Me 2</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/6517421/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">40</span>
+                    <span class="film-title"><strong>惊天魔盗团</strong><small>Now You See Me</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/10741834/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">41</span>
+                    <span class="film-title"><strong>复仇者联盟2：奥创纪元</strong><small>Avengers: Age of Ultron</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/24773958/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">42</span>
+                    <span class="film-title"><strong>复仇者联盟3：无限战争</strong><small>Avengers: Infinity War</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/26100958/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">43</span>
+                    <span class="film-title"><strong>复仇者联盟4：终局之战</strong><small>Avengers: Endgame</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://movie.douban.com/subject/1866479/" target="_blank" rel="noopener noreferrer">
+                    
+                    <span class="film-number" aria-hidden="true">44</span>
+                    <span class="film-title"><strong>复仇者联盟</strong><small>The Avengers</small></span>
+                    
+                    <span class="shelf-status">已看</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+        </ol>
+        <div class="shelf-empty" hidden>
+            <p>没有找到匹配的电影。</p>
+            <button type="button">清除筛选</button>
+        </div>
+    </section>
 </main>
+<script defer src="/js/shelves.js?v=37e248f93e"></script>
 
     
     <footer class="site-foot">
@@ -278,9 +800,7 @@
         </div>
         <div class="foot-tools">
             <div class="music-platform-link">
-    <a href="https://music.163.com/#/playlist?id=5421219104" target="_blank" rel="noopener noreferrer">
-        <svg class="glyph glyph-music" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5l11-2v12"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg> 网易云歌单
-    </a>
+    <a href="/musics/"><svg class="glyph glyph-music" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5l11-2v12"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg> 听歌</a>
 </div>
 
             

@@ -5,15 +5,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="keywords" content="书籍, Kunkun&#39;s Secrets">
-    <meta name="description" content="Kunkun 的个人博客，记录科研笔记、技术学习与生活。世界很暗，但是你来了。">
+    <meta name="description" content="我的豆瓣书架，收录在读、想读和已读的书。">
     <link rel="canonical" href="https://kunkuntech.vercel.app/books/">
     <meta property="og:title" content="书籍 | Kunkun&#39;s Secrets">
-    <meta property="og:description" content="Kunkun 的个人博客，记录科研笔记、技术学习与生活。世界很暗，但是你来了。">
+    <meta property="og:description" content="我的豆瓣书架，收录在读、想读和已读的书。">
     <meta property="og:url" content="https://kunkuntech.vercel.app/books/">
     
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kunkun&#39;s Secrets">
-    <meta property="og:image" content="https://kunkuntech.vercel.app/medias/solar/nasa/poster.webp?v=926dbd6ffb">
+    <meta property="og:image" content="https://kunkuntech.vercel.app/medias/solar/nasa/poster.webp?v=e0dcb8d5be">
     
     
     
@@ -36,13 +36,14 @@
     
     
     
-    <link rel="stylesheet" href="/css/reading.css?v=536cd32991">
+    
+    <link rel="stylesheet" href="/css/media.css?v=460b82df53">
     
     
     
-<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Kunkun's Secrets" type="application/atom+xml">
-
+<meta name="generator" content="Hexo 7.3.0">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="Kunkun's Secrets" type="application/atom+xml">
 </head>
 
 <body id="top" class="inner-page">
@@ -107,7 +108,7 @@
         
     </li>
     
-    <li class="nav-item">
+    <li class="nav-item current">
         
         
         <details class="nav-group">
@@ -115,6 +116,10 @@
             <ul class="sub-nav">
                 
                 <li><a href="/musics/">歌单</a></li>
+                
+                <li><a href="/movies/">电影</a></li>
+                
+                <li><a href="/books/">书籍</a></li>
                 
             </ul>
         </details>
@@ -202,14 +207,18 @@
         
     </li>
     
-    <li class="nav-item">
+    <li class="nav-item current">
         
         
-        <details class="nav-group">
+        <details class="nav-group" open>
             <summary aria-label="媒体子菜单">媒体<svg class="glyph glyph-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
             <ul class="sub-nav">
                 
                 <li><a href="/musics/">歌单</a></li>
+                
+                <li><a href="/movies/">电影</a></li>
+                
+                <li><a href="/books/">书籍</a></li>
                 
             </ul>
         </details>
@@ -250,22 +259,123 @@
     </div>
 </div>
 
-<main id="main-content" class="container simple-page">
-    <section id="articleContent" class="reading-surface prose">
-        <h2 id="下一本，读什么？"><a class="header-anchor" href="#下一本，读什么？"></a>下一本，读什么？</h2>
-<p>豆瓣书单暂时无法同步。如果你读到一本舍不得合上的书，欢迎推荐给我。</p>
 
-        
-        <div class="shelf-actions">
-            
-            <a class="btn" href="mailto:18811011899@163.com?subject=%E6%8E%A8%E8%8D%90%E4%B8%80%E6%9C%AC%E4%B9%A6"><svg class="glyph glyph-email" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>推荐一本书</a>
-            
-            <a href="/archives/">浏览文章 <svg class="glyph glyph-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-        </div>
-        
-    </section>
+<main id="main-content" class="container media-page">
     
+<nav class="media-nav" aria-label="媒体">
+    
+    <a href="/musics/">
+        歌单<span>02</span>
+    </a>
+    
+    <a href="/movies/">
+        电影<span>44</span>
+    </a>
+    
+    <a href="/books/" aria-current="page">
+        书籍<span>05</span>
+    </a>
+    
+</nav>
+
+    <section class="shelf" aria-label="豆瓣书架">
+        <div class="shelf-toolbar" hidden>
+            <div class="shelf-filters" role="group" aria-label="按状态筛选">
+                <button type="button" data-filter="all" aria-pressed="true">全部 <span>5</span></button>
+                
+                <button type="button" data-filter="doing" aria-pressed="false">在读 <span>2</span></button>
+                
+                <button type="button" data-filter="wish" aria-pressed="false">想读 <span>1</span></button>
+                
+                <button type="button" data-filter="done" aria-pressed="false">已读 <span>2</span></button>
+                
+            </div>
+            <label class="shelf-search"><svg class="glyph glyph-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="搜索书名" placeholder="搜索书名" autocomplete="off"></label>
+        </div>
+        <div class="shelf-meta">
+            <span>豆瓣存档 · <time datetime="2021-08-10">2021.08.10</time></span>
+            <span role="status" data-unit="本">共 5 本</span>
+        </div>
+        <ol class="shelf-list book-list">
+            
+            <li data-status="doing">
+                <a href="https://book.douban.com/subject/30386755/" target="_blank" rel="noopener noreferrer">
+                    
+                    <div class="book-jacket">
+                        <span class="book-number">VOL. 01</span>
+                        <strong>Finish What You Start</strong>
+                        <div class="book-orbit" aria-hidden="true"><svg class="glyph glyph-star" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 0C13.6 9.6 14.4 10.4 24 12 14.4 13.6 13.6 14.4 12 24 10.4 14.4 9.6 13.6 0 12 9.6 10.4 10.4 9.6 12 0Z"/></svg></div>
+                    </div>
+                    
+                    <span class="shelf-status">在读</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="doing">
+                <a href="https://book.douban.com/subject/26849163/" target="_blank" rel="noopener noreferrer">
+                    
+                    <div class="book-jacket">
+                        <span class="book-number">VOL. 02</span>
+                        <strong>迷人的数学</strong>
+                        <div class="book-orbit" aria-hidden="true"><svg class="glyph glyph-star" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 0C13.6 9.6 14.4 10.4 24 12 14.4 13.6 13.6 14.4 12 24 10.4 14.4 9.6 13.6 0 12 9.6 10.4 10.4 9.6 12 0Z"/></svg></div>
+                    </div>
+                    
+                    <span class="shelf-status">在读</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="wish">
+                <a href="https://book.douban.com/subject/1770782/" target="_blank" rel="noopener noreferrer">
+                    
+                    <div class="book-jacket">
+                        <span class="book-number">VOL. 03</span>
+                        <strong>追风筝的人</strong>
+                        <div class="book-orbit" aria-hidden="true"><svg class="glyph glyph-star" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 0C13.6 9.6 14.4 10.4 24 12 14.4 13.6 13.6 14.4 12 24 10.4 14.4 9.6 13.6 0 12 9.6 10.4 10.4 9.6 12 0Z"/></svg></div>
+                    </div>
+                    
+                    <span class="shelf-status">想读</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://book.douban.com/subject/1322455/" target="_blank" rel="noopener noreferrer">
+                    
+                    <div class="book-jacket">
+                        <span class="book-number">VOL. 04</span>
+                        <strong>遥远的救世主</strong>
+                        <div class="book-orbit" aria-hidden="true"><svg class="glyph glyph-star" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 0C13.6 9.6 14.4 10.4 24 12 14.4 13.6 13.6 14.4 12 24 10.4 14.4 9.6 13.6 0 12 9.6 10.4 10.4 9.6 12 0Z"/></svg></div>
+                    </div>
+                    
+                    <span class="shelf-status">已读</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+            <li data-status="done">
+                <a href="https://book.douban.com/subject/3609132/" target="_blank" rel="noopener noreferrer">
+                    
+                    <div class="book-jacket">
+                        <span class="book-number">VOL. 05</span>
+                        <strong>把时间当作朋友</strong>
+                        <div class="book-orbit" aria-hidden="true"><svg class="glyph glyph-star" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 0C13.6 9.6 14.4 10.4 24 12 14.4 13.6 13.6 14.4 12 24 10.4 14.4 9.6 13.6 0 12 9.6 10.4 10.4 9.6 12 0Z"/></svg></div>
+                    </div>
+                    
+                    <span class="shelf-status">已读</span>
+                    <svg class="glyph glyph-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+            </li>
+            
+        </ol>
+        <div class="shelf-empty" hidden>
+            <p>没有找到匹配的书籍。</p>
+            <button type="button">清除筛选</button>
+        </div>
+    </section>
 </main>
+<script defer src="/js/shelves.js?v=37e248f93e"></script>
 
     
     <footer class="site-foot">
@@ -278,9 +388,7 @@
         </div>
         <div class="foot-tools">
             <div class="music-platform-link">
-    <a href="https://music.163.com/#/playlist?id=5421219104" target="_blank" rel="noopener noreferrer">
-        <svg class="glyph glyph-music" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5l11-2v12"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg> 网易云歌单
-    </a>
+    <a href="/musics/"><svg class="glyph glyph-music" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5l11-2v12"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg> 听歌</a>
 </div>
 
             

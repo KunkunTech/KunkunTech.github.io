@@ -113,9 +113,7 @@
 #prenext-posts a[rel=next] { text-align: right; }
 #prenext-posts a[rel=next] span { flex-direction: row-reverse; }
 #prenext-posts a:hover strong { text-decoration: underline; text-underline-offset: .3em; }
-.shelf-actions, .shelf-actions a, .comment-unavailable a { display: inline-flex; align-items: center; gap: 9px; }
-.shelf-actions { gap: 10px 22px; flex-wrap: wrap; font-size: 15px; }
-.shelf-actions .glyph { width: 17px; height: 17px; }
+.comment-unavailable a { display: inline-flex; align-items: center; gap: 9px; }
 .comment-unavailable a { min-height: 44px; color: var(--accent); font-size: 15px; }
 .comment-unavailable a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .comment-unavailable { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 42px; padding-top: 26px; }
@@ -150,10 +148,7 @@
 .simple-page .service-status .glyph { color: var(--accent); }
 .simple-page :is(input, textarea) { display: block; width: 100%; background: var(--paper); border: 1px solid var(--line); padding: 9px 14px; border-radius: 9px; margin: 6px 0 18px; }
 .simple-page .btn-flat { margin-left: 14px; color: var(--accent); }
-.simple-page #load-music::before { content: ''; margin: auto 10px auto 0; width: 0; height: 0; border: 6px solid transparent; border-right: 0; border-left: 9px solid currentColor; }
 .simple-page .private-notice { font-size: 23px; color: var(--ink); }
-.simple-page #music-frame { margin-top: 8px; background: var(--soft); }
-.simple-page .hexo-douban-picture img { width: 100%; }
 @media (max-width: 960px) {
     .reading-layout.with-toc:not(.hide-toc) { display: block; }
     #toc-aside:not(:empty) { margin-top: 38px; }
