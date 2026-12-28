@@ -171,7 +171,8 @@
     #prenext-posts strong { font-size: 17px; margin-top: 5px; }
 }
 @media (max-width: 380px) {
-    .head-inner:has(#toc-toggle) .brand-logo .glyph { display: none; }
+    .head-inner:has(#toc-toggle) .brand-logo { font-size: clamp(13px, 4vw, 16px); gap: 5px; }
+    .head-inner:has(#toc-toggle) .brand-mark { width: 23px; }
     .head-actions:has(#toc-toggle) > * { width: 36px; }
 }
 @media print {

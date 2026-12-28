@@ -196,7 +196,7 @@ footer > a { margin-left: auto; }
     header, header nav { gap: .8rem; font-size: .825rem; }
     header { min-height: 3.8rem; flex-wrap: wrap; gap: .5rem; }
     .brand { gap: .3rem; font-size: 1rem; }
-    .brand svg { width: 1.6rem; }
+    .brand img { width: 1.6rem; height: auto; }
     header nav span, summary span, summary::after { display: none; }
     .intro { gap: .8rem; padding-bottom: .5rem; }
     .intro p { font-size: .8rem; }

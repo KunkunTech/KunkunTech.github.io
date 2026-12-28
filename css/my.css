@@ -90,8 +90,7 @@ h1, h2, h3, h4 { line-height: 1.44; overflow-wrap: anywhere; }
 .head-actions > *, .icon-button, .drawer-heading, .float-action { display: flex; align-items: center; }
 .head-inner { width: var(--nav-width); margin: auto; height: var(--nav-height); gap: clamp(24px, 3.2vw, 54px); }
 .brand-logo { gap: 11px; white-space: nowrap; font: 600 23px/1.3 var(--serif); letter-spacing: -0.02em; }
-.brand-logo .glyph { width: 32px; height: 32px; color: var(--sky-accent); stroke-width: 1.18; }
-.is-scrolled .brand-logo .glyph, .drawer-heading .brand-logo .glyph { color: var(--warm); }
+.brand-mark { display: block; flex: none; width: 32px; height: auto; }
 .desktop-nav { margin-left: auto; }
 .nav-menu { gap: clamp(14px, 1.85vw, 34px); font-size: 15px; font-weight: 500; }
 .nav-item { position: relative; }
@@ -109,7 +108,7 @@ h1, h2, h3, h4 { line-height: 1.44; overflow-wrap: anywhere; }
 .is-scrolled .nav-item.current::after { background: var(--accent); }
 .site-head:not(.is-scrolled) :is(.nav-item.current, .nav-item:hover, .head-actions > :hover) { color: var(--sky-accent); }
 .is-scrolled :is(.nav-item.current, .nav-item:hover, .head-actions > :hover),
-.sidenav :is(.nav-item.current, .nav-item:hover), .sub-nav a:hover { color: var(--accent); }
+.sidenav :is(.nav-item.current, .nav-item:hover) { color: var(--accent); }
 .nav-group summary { list-style: none; }
 .nav-group summary::-webkit-details-marker { display: none; }
 .nav-group .glyph { width: 14px; height: 14px; margin-left: 6px; transition: transform 160ms; }
@@ -127,7 +126,8 @@ h1, h2, h3, h4 { line-height: 1.44; overflow-wrap: anywhere; }
     border: 1px solid var(--line);
 }
 .sub-nav a { display: block; padding: 9px 13px; border-radius: 8px; }
-.sub-nav a:hover { background: var(--tint); }
+.sub-nav a:is(:hover, [aria-current]) { color: var(--accent); background: var(--tint); }
+.sub-nav a[aria-current] { font-weight: 600; }
 .head-actions > *, .icon-button { width: 44px; height: 44px; justify-content: center; }
 .head-actions .glyph { width: 21px; height: 21px; }
 .sidenav-trigger, .icon-V .glyph-sun, .DarkMode .icon-V .glyph-moon { display: none; }
@@ -139,7 +139,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .sidenav { margin: 0 0 0 auto; width: min(89%, 380px); height: 100%; max-height: none; padding: 10px 24px 32px; }
 .drawer-heading { justify-content: space-between; margin-bottom: 18px; }
 .drawer-heading .brand-logo { font-size: 19px; gap: 8px; }
-.drawer-heading .brand-logo .glyph { width: 25px; }
+.drawer-heading .brand-mark { width: 26px; }
 .drawer-heading .icon-button { margin-right: -10px; }
 .sidenav .nav-menu { display: block; }
 .sidenav .nav-item { display: block; border-top: 1px solid var(--line); }
@@ -212,11 +212,14 @@ html:has(dialog[open]) { overflow: hidden; }
     .desktop-nav { display: none; }
     .sidenav-trigger { display: flex; }
     .head-inner { justify-content: space-between; gap: 6px; }
+    .head-inner .brand-logo { min-width: 0; }
+    .logo-span { overflow: hidden; text-overflow: ellipsis; }
+    .head-actions { flex: none; }
 }
 @media (max-width: 680px) {
     :root { --nav-height: 60px; --radius: 13px; }
     .brand-logo { font-size: 18px; gap: 8px; }
-    .brand-logo .glyph { width: 26px; height: 26px; }
+    .brand-mark { width: 26px; }
     .head-actions > * { width: 40px; }
     .head-actions .glyph { width: 19px; height: 19px; }
     .inner-cover { padding: calc(var(--nav-height) + 35px) 0 40px; }
